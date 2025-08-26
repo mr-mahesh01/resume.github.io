@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Resume</title>
+  <meta name="description" content="Resume / CV of Your Name: roles, skills, projects, and contact." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --bg-elev: #111217;
+      --text: #ECEFF4;
+      --muted: #A6ADBB;
+      --accent: #4f46e5; /* indigo-600 */
+      --chip: #1f2937; /* gray-800 */
+      --border: #22242c;
+      --card: #0f1115;
+      --link: #60a5fa; /* blue-400 */
+      --shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f7fb;
+        --bg-elev: #ffffff;
+        --text: #0b0c10;
+        --muted: #5b6473;
+        --accent: #4338ca;
+        --chip: #eef2ff;
+        --border: #e5e7eb;
+        --card: #ffffff;
+        --link: #2563eb;
+        --shadow: 0 10px 25px rgba(2,6,23,.08);
+      }
+    }
+    html, body { height: 100%; }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container{ max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+    header{
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; margin-bottom: 18px;
+    }
+    .card{ background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
+    .stack{ display:flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius: 999px; border:1px solid var(--border); background: var(--bg-elev); color: var(--text); text-decoration:none; font-weight:600; }
+    .btn:hover{ border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+    .btn-accent{ background: var(--accent); border-color: transparent; color: white; }
+    .btn-accent:hover{ filter: brightness(0.95); }
+    .chip{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius: 999px; background: var(--chip); color: var(--text); border:1px solid var(--border); font-size: 13px; }
+    .grid{ display:grid; gap:18px; }
+    .grid-2{ grid-template-columns: 2fr 1fr; }
+    @media (max-width: 900px){ .grid-2{ grid-template-columns: 1fr; } header{ grid-template-columns: 1fr; } }
+    h1{ font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 0; }
+    h2{ font-size: 18px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+    h3{ margin: 0 0 6px; font-size: 18px; }
+    .muted{ color: var(--muted); }
+    .role{ font-weight:600; color: var(--accent); }
+    .section{ padding: 18px; }
+    .prose{ color: var(--text); }
+    .prose p{ margin: 10px 0 0; }
+    .list{ list-style: none; padding:0; margin: 0; display:grid; gap: 14px; }
+    .item{ padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev); }
+    .item:hover{ border-color: var(--accent); }
+    .row{ display:flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+    .when{ white-space: nowrap; color: var(--muted); font-size: 14px; }
+    footer{ text-align:center; margin-top: 24px; color: var(--muted); }
+    a{ color: var(--link); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    .avatar { width: 80px; height: 80px; border-radius: 20px; object-fit: cover; border: 2px solid var(--border); }
+    .header-card { padding: 18px; }
+
+    /* Print styles */
+    @media print{
+      .no-print{ display: none !important; }
+      body{ background: white; }
+      .card{ box-shadow: none; }
+    }
+  </style>
+  <script>
+    // Simple dark/light toggle persisted to localStorage
+    const setTheme = (mode) => {
+      document.documentElement.dataset.theme = mode;
+      localStorage.setItem('theme', mode);
+    };
+    const toggleTheme = () => {
+      const cur = localStorage.getItem('theme') || 'auto';
+      const next = cur === 'light' ? 'dark' : cur === 'dark' ? 'auto' : 'light';
+      setTheme(next);
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      setTheme(localStorage.getItem('theme') || 'auto');
+    });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "jobTitle": "Your Role Title",
+    "url": "https://your-username.github.io/",
+    "sameAs": [
+      "https://github.com/your-username",
+      "https://www.linkedin.com/in/your-handle/",
+      "https://x.com/your-handle"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="card header-card">
+      <div class="stack">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="Avatar" />
+        <div>
+          <h1>Your Name</h1>
+          <div class="muted">Location • <span class="role">Your Role Title</span></div>
+          <div class="stack" style="margin-top:8px">
+            <a class="chip" href="mailto:you@example.com" aria-label="Email">📧 you@example.com</a>
+            <a class="chip" href="https://github.com/your-username" target="_blank" rel="noreferrer">🐙 github.com/your-username</a>
+            <a class="chip" href="https://www.linkedin.com/in/your-handle/" target="_blank" rel="noreferrer">🔗 linkedin.com/in/your-handle</a>
+            <a class="chip" href="#" onclick="window.print(); return false;">🖨️ Print / Save PDF</a>
+          </div>
+        </div>
+      </div>
+      <div class="stack no-print" style="justify-content:flex-end">
+        <button class="btn" onclick="toggleTheme()" title="Toggle theme">🌓 Theme</button>
+        <a class="btn btn-accent" href="https://github.com/your-username/your-username.github.io" target="_blank" rel="noreferrer">View Source</a>
+      </div>
+    </header>
+
+    <main class="grid grid-2">
+      <section class="section card">
+        <h2>Summary</h2>
+        <div class="prose">
+          <p>Concise 2–4 sentence pitch about your experience, domain focus, and impact. Mention years of experience, key technologies, and what you’re looking for.</p>
+        </div>
+      </section>
+
+      <aside class="section card">
+        <h2>Highlights</h2>
+        <div class="stack">
+          <span class="chip">✔️ 8+ years in Backend</span>
+          <span class="chip">🚀 Cloud & DevOps</span>
+          <span class="chip">🧪 Testing & QA</span>
+          <span class="chip">🗄️ SQL & NoSQL</span>
+          <span class="chip">🔒 Security-minded</span>
+        </div>
+      </aside>
+
+      <section class="section card" id="skills">
+        <h2>Skills</h2>
+        <div class="stack">
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">JavaScript / Node.js</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">AWS / Azure / GCP</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">Selenium / JMeter</span>
+          <span class="chip">Oracle / PostgreSQL</span>
+          <span class="chip">Linux</span>
+        </div>
+      </section>
+
+      <section class="section card" id="experience">
+        <h2>Experience</h2>
+        <ul class="list">
+          <li class="item">
+            <div class="row">
+              <div>
+                <h3>Senior Software Engineer — Company Name</h3>
+                <div class="muted">City, Country • Full-time</div>
+              </div>
+              <div class="when">Jan 2022 — Present</div>
+            </div>
+            <ul>
+              <li>Designed and built <strong>XYZ microservice</strong> handling N requests/day; cut latency by 35% using caching and async pipelines.</li>
+              <li>Migrated to <strong>Kubernetes</strong> with GitHub Actions; reduced deploy time from 30m to 5m.</li>
+              <li>Led cross-team effort improving <strong>test coverage from 45% → 85%</strong> with contract tests.</li>
+            </ul>
+            <div class="muted">Tech: Java, Spring Boot, PostgreSQL, Redis, Docker, K8s, AWS</div>
+          </li>
+          <li class="item">
+            <div class="row">
+              <div>
+                <h3>Software Engineer — Previous Company</h3>
+                <div class="muted">City, Country • Full-time</div>
+              </div>
+              <div class="when">Jul 2018 — Dec 2021</div>
+            </div>
+            <ul>
+              <li>Implemented <strong>real-time dashboards</strong> for ops metrics; improved MTTR by 40%.</li>
+              <li>Built <strong>end‑to‑end test framework</strong> with Selenium + JMeter; cut regressions by 60%.</li>
+            </ul>
+            <div class="muted">Tech: Python, Flask, RabbitMQ, Grafana, Prometheus</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section card" id="projects">
+        <h2>Projects</h2>
+        <ul class="list">
+          <li class="item">
+            <div class="row">
+              <h3><a href="https://github.com/your-username/project-one" target="_blank" rel="noreferrer">Project One</a></h3>
+              <div class="when">2024</div>
+            </div>
+            <p>One‑liner value proposition. What it does, who it’s for, and a highlight metric (stars, downloads, perf).</p>
+            <div class="muted">Tech: TypeScript, React, Vite</div>
+          </li>
+          <li class="item">
+            <div class="row">
+              <h3><a href="https://github.com/your-username/project-two" target="_blank" rel="noreferrer">Project Two</a></h3>
+              <div class="when">2023</div>
+            </div>
+            <p>Brief description and your unique contribution. Add a GIF/screenshot in the repo README for extra punch.</p>
+            <div class="muted">Tech: Go, gRPC, PostgreSQL</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section card" id="education">
+        <h2>Education</h2>
+        <ul class="list">
+          <li class="item">
+            <div class="row">
+              <h3>Degree, University</h3>
+              <div class="when">2014 — 2018</div>
+            </div>
+            <div class="muted">City, Country</div>
+            <p>Key coursework: Data Structures, Algorithms, DBMS, OS, Networks.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section card" id="certs">
+        <h2>Certifications</h2>
+        <div class="stack">
+          <span class="chip">AWS Certified Solutions Architect</span>
+          <span class="chip">Oracle Certified Professional</span>
+          <span class="chip">ISTQB / Performance Testing</span>
+        </div>
+      </section>
+
+      <section class="section card" id="oss">
+        <h2>Open Source & Community</h2>
+        <ul class="list">
+          <li class="item">
+            <div class="row">
+              <h3>Maintainer — Awesome Lib</h3>
+              <div class="when">2022 — Present</div>
+            </div>
+            <p>Reviewer and release manager; triaged 150+ issues, mentored newcomers.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section card" id="contact">
+        <h2>Contact</h2>
+        <p>Best way to reach me: <a href="mailto:you@example.com">you@example.com</a>. I usually respond within 1–2 days. For more, see <a href="https://github.com/your-username">GitHub</a> and <a href="https://www.linkedin.com/in/your-handle/">LinkedIn</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="y"></span> Your Name. Built with vanilla HTML/CSS. Hosted on GitHub Pages.</p>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
